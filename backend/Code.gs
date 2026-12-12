@@ -23,7 +23,7 @@ var CFG = {
   YEARS: ['1st Year', '2nd Year', '3rd Year', '4th Year', '5th Year', '6th Year', 'Intern'],
   GRAPH: 'https://graph.facebook.com/v21.0/'
 };
-var HEAD = ['Timestamp', 'Name', 'Email', 'Phone', 'Year of study', 'EmailKey', 'PhoneKey', 'Source'];
+var HEAD = ['Timestamp', 'Name', 'Email', 'Phone', 'Year of study', 'EmailKey', 'PhoneKey', 'Source', 'ASMU student confirmed'];
 
 function doGet() { return out_({ ok: true, service: 'xmas-lucky-draw' }); }
 
@@ -94,7 +94,7 @@ function verifyOtp_(b) {
     var sh = sheet_();
     var row = sh.getLastRow() + 1;
     sh.getRange(row, 3, 1, 5).setNumberFormat('@');      // keep +998... as text
-    sh.getRange(row, 1, 1, HEAD.length).setValues([[new Date(), d.name, d.email, '+' + d.phoneDigits, d.year, d.emailKey, d.phoneKey, 'landing+whatsapp-otp']]);
+    sh.getRange(row, 1, 1, HEAD.length).setValues([[new Date(), d.name, d.email, '+' + d.phoneDigits, d.year, d.emailKey, d.phoneKey, 'landing+whatsapp-otp', 'Yes']]);
   } finally { lock.releaseLock(); }
   cache.remove('otp_' + sid);
   return { ok: true };
@@ -110,6 +110,7 @@ function clean_(b) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) return null;
   if (phoneDigits.length < 9 || phoneDigits.length > 15) return null;
   if (CFG.YEARS.indexOf(year) < 0) return null;
+  if (b.asmu !== true) return null;                       // student must have ticked the "I am an ASMU student" confirmation
   return { name: name, email: email, phoneDigits: phoneDigits, year: year, emailKey: emailKey_(email), phoneKey: phoneDigits.slice(-9) };
 }
 // gmail ignores dots and +tags, so a.b+x@gmail.com == ab@gmail.com

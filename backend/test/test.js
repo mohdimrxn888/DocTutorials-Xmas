@@ -1,19 +1,20 @@
 const { makeEnv } = require('./harness');
 const assert = require('assert');
 let pass = 0; const t = (n, f) => { f(); pass++; console.log('ok  -', n); };
-const entry = (o = {}) => Object.assign({ action: 'send_otp', name: 'Aarav Sharma', email: 'aarav@example.com', phone: '+998 90 123 45 67', year: '3rd Year' }, o);
+const entry = (o = {}) => Object.assign({ action: 'send_otp', name: 'Aarav Sharma', email: 'aarav@example.com', phone: '+998 90 123 45 67', year: '3rd Year', asmu: true }, o);
 const lastOtp = logs => logs.filter(l => l.includes('OTP for')).pop().match(/= (\d{6})/)[1];
 
 // DEV mode (no WhatsApp call)
 let s = makeEnv({ DEV_MODE: '1', DEADLINE: '2099-01-01T00:00:00+05:00' });
 t('bad input rejected', () => { assert.equal(s.call(entry({ email: 'nope' })).error, 'bad_input'); assert.equal(s.call(entry({ year: '9th Year' })).error, 'bad_input'); assert.equal(s.call(entry({ phone: '123' })).error, 'bad_input'); });
+t('entry without the ASMU confirmation is rejected', () => assert.equal(s.call(entry({ asmu: false })).error, 'bad_input'));
 t('honeypot ignored', () => assert.equal(s.call(entry({ website: 'x' })).ok, false));
 let r = s.call(entry()); t('send ok -> sid, nothing written yet', () => { assert.ok(r.ok && r.sid); assert.equal(s.rows.length, 1); });
 t('too soon on immediate resend', () => assert.equal(s.call(entry()).error, 'too_soon'));
 t('wrong code counts down', () => { const w = s.call({ action: 'verify_otp', sid: r.sid, code: '000000' }); assert.equal(w.error === 'otp_wrong' || lastOtp(s.logs) === '000000', true); if (w.error) assert.equal(w.left, 4); });
 t('correct code writes the entry once', () => {
   const v = s.call({ action: 'verify_otp', sid: r.sid, code: lastOtp(s.logs) }); assert.ok(v.ok, JSON.stringify(v));
-  const row = s.rows[s.rows.length - 1]; assert.equal(row[1], 'Aarav Sharma'); assert.equal(row[3], '+998901234567'); assert.equal(row[2], 'aarav@example.com');
+  const row = s.rows[s.rows.length - 1]; assert.equal(row[1], 'Aarav Sharma'); assert.equal(row[3], '+998901234567'); assert.equal(row[2], 'aarav@example.com'); assert.equal(row[8], 'Yes');
 });
 t('same code cannot be reused', () => assert.equal(s.call({ action: 'verify_otp', sid: r.sid, code: lastOtp(s.logs) }).error, 'otp_expired'));
 t('duplicate email blocked (incl. gmail dots/plus)', () => {

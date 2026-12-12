@@ -5,7 +5,7 @@ function makeEnv(props = {}) {
   const store = new Map();
   const cache = { get: k => (store.has(k) && store.get(k).exp > Date.now()) ? store.get(k).v : null,
     put: (k, v, ttl) => store.set(k, { v, exp: Date.now() + ttl * 1000 }), remove: k => store.delete(k) };
-  const rows = [['Timestamp','Name','Email','Phone','Year of study','EmailKey','PhoneKey','Source']];   // rows[0] = header, like the real sheet
+  const rows = [['Timestamp','Name','Email','Phone','Year of study','EmailKey','PhoneKey','Source','ASMU student confirmed']];   // rows[0] = header, like the real sheet
   const sheet = { getLastRow: () => rows.length, appendRow: r => rows.push(r), setFrozenRows() {},
     getRange: (r, c, nr = 1, nc = 1) => ({ getValues: () => rows.slice(r - 1, r - 1 + nr).map(x => x.slice(c - 1, c - 1 + nc)),
       setNumberFormat() {}, setValues: v => { rows[r - 1] = v[0]; } }) };

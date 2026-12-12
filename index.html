@@ -121,6 +121,23 @@ h1.title span{display:block;color:var(--gold);font-size:.5em;letter-spacing:.02e
 .checkmark{width:78px;height:78px;margin:0 auto;border-radius:50%;background:#e6f8ef;display:grid;place-items:center}
 .checkmark svg{width:42px;height:42px;color:#1faa6a}
 
+/* confirmation modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(7,22,70,.62);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px;animation:fade .18s}
+.modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.modal-card{width:min(460px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:28px;padding:28px 26px 22px;box-shadow:0 12px 0 rgba(6,70,173,.5),0 30px 70px rgba(4,20,80,.5);text-align:center;animation:pop .22s}
+.cm-ic{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;background:var(--tint2);display:grid;place-items:center;color:var(--blue)}
+.cm-ic svg{width:34px;height:34px}
+.modal-card h3{font-size:24px;font-weight:800}
+.cm-text{margin:14px 0 0;padding:16px 18px;border-radius:18px;background:var(--tint);border:2px solid var(--tint2);color:var(--navy);font-size:16px;font-weight:600;line-height:1.5;text-align:left}
+.cm-text b{color:var(--blue)}
+.cm-sum{margin:14px 0 4px;text-align:left;font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:0 4px}
+.cm-sum dt{color:var(--mute);font-weight:600}
+.cm-sum dd{color:var(--navy);font-weight:600;word-break:break-word}
+.modal-card .btn{margin-top:18px}
+.modal-card .link{display:block;margin:14px auto 0;font-size:14px}
+
 /* country code picker */
 .phone-row{position:relative;display:flex;gap:8px}
 .phone-row>input{flex:1;min-width:0}
@@ -423,7 +440,7 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
               <span id="btnTxt">Enter the draw</span>
             </button>
           </form>
-          <p class="fine">Free to enter. Duplicate entries are removed before the draw.</p>
+          <p class="fine">Free to enter. Open to Andijan State Medical University students. Duplicate entries are removed before the draw.</p>
         </div>
 
         <div class="state" id="otpView">
@@ -622,6 +639,7 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
       <h2>The simple rules</h2>
     </div>
     <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>Open to students of Andijan State Medical University.</b> You confirm this before your entry is submitted.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>One chance per person.</b> Each email address and each phone number can enter only once.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>Entries close on 16 December at 11:59 PM</b> (Andijan time). Late entries can't be accepted.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>Use your real details.</b> Duplicate or fake entries are removed before the draw.</span></li>
@@ -647,6 +665,23 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
 <div class="sticky" id="sticky">
   <div class="t">Registration closes in<b id="stk">--</b></div>
   <a href="#register">Enter the draw</a>
+</div>
+
+<!-- confirmation before entering -->
+<div class="modal" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="modal-card">
+    <div class="cm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.400 9.300-8 11-4.600-1.700-8-6-8-11V5z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></div>
+    <h3 id="cmTitle">Please confirm</h3>
+    <p class="cm-text">I hereby confirm that I am a student of <b>Andijan State Medical University</b> and so I am eligible for this lucky draw.</p>
+    <dl class="cm-sum">
+      <dt>Name</dt><dd id="cmName"></dd>
+      <dt>Email</dt><dd id="cmEmail"></dd>
+      <dt>Phone</dt><dd id="cmPhone"></dd>
+      <dt>Year</dt><dd id="cmYear"></dd>
+    </dl>
+    <button class="btn" type="button" id="cmYes">Yes, I confirm</button>
+    <button class="link" type="button" id="cmNo">Go back and edit</button>
+  </div>
 </div>
 
 <script src="config.js"></script>
@@ -846,7 +881,33 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
     var v = validate(); if(!v){
       var first = form.querySelector('.f.bad input, .f.bad select'); if(first) first.focus(); return; }
     if (prev){ msg('This device has already entered the draw. Only one entry per person is allowed.'); return; }
+    askConfirm(v, function(){ submitEntry(v); });
+  });
 
+  /* ---------- "I am an ASMU student" confirmation ---------- */
+  var cmBack = null;
+  function askConfirm(v, onYes){
+    $('cmName').textContent = v.name; $('cmEmail').textContent = v.email; $('cmPhone').textContent = v.phone.canon; $('cmYear').textContent = v.year;
+    cmBack = document.activeElement; $('confirmModal').hidden = false; document.body.style.overflow = 'hidden';
+    $('cmYes').onclick = function(){ closeConfirm(false); onYes(); };
+    setTimeout(function(){ $('cmYes').focus(); }, 30);
+  }
+  function closeConfirm(restore){
+    $('confirmModal').hidden = true; document.body.style.overflow = '';
+    if (restore && cmBack && cmBack.focus) cmBack.focus();
+  }
+  $('cmNo').addEventListener('click', function(){ closeConfirm(true); });
+  $('confirmModal').addEventListener('click', function(e){ if (e.target === this) closeConfirm(true); });
+  document.addEventListener('keydown', function(e){
+    if ($('confirmModal').hidden) return;
+    if (e.key === 'Escape') closeConfirm(true);
+    if (e.key === 'Tab'){                      // keep focus inside the dialog
+      var f = [$('cmYes'), $('cmNo')], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+
+  function submitEntry(v){
     var btn = $('submitBtn'); btn.disabled = true; $('btnTxt').textContent = 'Sending...';
     var done = function(){
       try { localStorage.setItem(SAVED, JSON.stringify({name:v.name, t:Date.now()})); } catch(e){}
@@ -874,7 +935,7 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
     body.append(C.entries.phone, v.phone.canon);
     body.append(C.entries.year,  v.year);
     fetch(C.formAction, {method:'POST', mode:'no-cors', body:body}).then(done, fail);
-  });
+  }
 
   /* ---------- WhatsApp OTP ---------- */
   var ERR = {
@@ -904,7 +965,7 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
   function sendOtp(v, isResend){
     var btn = $('submitBtn'), rb = $('resendBtn');
     if (isResend){ rb.disabled = true; rb.textContent = 'Sending...'; otpMsg(''); } else { btn.disabled = true; $('btnTxt').textContent = 'Sending code...'; }
-    api({action:'send_otp', name:v.name, email:v.email, phone:v.phone.canon, year:v.year, website:$('website').value})
+    api({action:'send_otp', name:v.name, email:v.email, phone:v.phone.canon, year:v.year, asmu:true, website:$('website').value})
       .then(function(r){
         btn.disabled = false; $('btnTxt').textContent = 'Send OTP on WhatsApp';
         if (!r.ok){ throw r; }

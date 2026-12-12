@@ -43,7 +43,7 @@ The backend (`backend/Code.gs`, Google Apps Script) also enforces, **on the serv
 Meta requires a WhatsApp Business Account, a registered sender number and an approved Authentication template; each OTP message is billed by Meta.
 
 ### Tests
-`node backend/test/test.js` runs 16 checks on the backend logic. `node backend/test/server.js` starts a local stand-in on port 8787 (use `otpApi: "http://localhost:8787"`, read the code at `/__otp`).
+`node backend/test/test.js` runs 17 checks on the backend logic. `node backend/test/server.js` starts a local stand-in on port 8787 (use `otpApi: "http://localhost:8787"`, read the code at `/__otp`).
 
 ## Contacts
 `config.js` > `contacts`: add each person's WhatsApp number (digits only, with country code). The WhatsApp button appears once a number is set.
