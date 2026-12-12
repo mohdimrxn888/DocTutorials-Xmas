@@ -23,11 +23,11 @@ window.XMAS_CONFIG = {
   //    It contains  entry.123456789=...  for each question -> paste those below.
   // 3. formAction = the form's URL with  /viewform  replaced by  /formResponse
   // Until formAction is filled in, the page runs in DEMO mode (nothing is sent).
-  formAction: "",   // https://docs.google.com/forms/d/e/XXXXXXXX/formResponse
+  formAction: "https://docs.google.com/forms/d/e/1FAIpQLSe-bUzfj2tZ0EfEHlZcCb3VoGo9-CB6eSGqaec8QM1kyzkD3w/formResponse",
   entries: {
-    name:  "",      // entry.xxxxxxxxx
-    email: "",      // entry.xxxxxxxxx
-    phone: "",      // entry.xxxxxxxxx
-    year:  ""       // entry.xxxxxxxxx
+    name:  "entry.1613405854",
+    email: "entry.1585018296",
+    phone: "entry.2058774481",
+    year:  "entry.1612487693"
   }
 };

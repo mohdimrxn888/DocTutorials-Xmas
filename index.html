@@ -228,7 +228,12 @@ section{padding:88px 0}
 footer{background:var(--navy);color:#a9c3f3;padding:44px 0 110px;text-align:center;font-size:13.5px}
 footer img{height:64px;margin:0 auto 14px}
 footer a{color:#fff;font-weight:600}
-footer .fine2{margin-top:10px;font-size:12px;opacity:.75}
+footer .fine2{margin-top:14px;font-size:12px;opacity:.75}
+footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
+.legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.legal .lh{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.legal a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+.legal a:hover{text-decoration-color:var(--gold)}
 
 /* sticky mobile CTA */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
@@ -345,7 +350,7 @@ footer .fine2{margin-top:10px;font-size:12px;opacity:.75}
             <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="consent" data-f="consent">
               <input type="checkbox" id="consent">
-              <span>I agree that DocTutorials may contact me about this draw and FMGE preparation.</span>
+              <span>I agree that DocTutorials may contact me about this draw and FMGE preparation, and I accept the <a href="https://www.doctutorials.com/privacy-policy" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Privacy Policy</a> and <a href="https://www.doctutorials.com/terms-conditions" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">Terms</a>.</span>
             </label>
             <button class="btn" type="submit" id="submitBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
@@ -529,8 +534,15 @@ footer .fine2{margin-top:10px;font-size:12px;opacity:.75}
 
 <footer>
   <img src="assets/logo-white.png" alt="DocTutorials">
+  <p class="about">Empowering medical students with comprehensive online courses and expert guidance to excel in competitive exams.</p>
   <p>DocTutorials Uzbekistan · Follow <a id="igLink" href="#" target="_blank" rel="noopener">@doctutorials_uzbek</a> on Instagram</p>
-  <p class="fine2">Merry Christmas from the DocTutorials team ★</p>
+  <nav class="legal" aria-label="Legal">
+    <span class="lh">Legal</span>
+    <a href="https://www.doctutorials.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="https://www.doctutorials.com/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+    <a href="mailto:help@doctutorials.com">help@doctutorials.com</a>
+  </nav>
+  <p class="fine2">&copy; 2026 DocTutorials. All rights reserved. &nbsp;·&nbsp; Merry Christmas from the DocTutorials team &#9733;</p>
 </footer>
 
 <!-- sticky mobile CTA -->

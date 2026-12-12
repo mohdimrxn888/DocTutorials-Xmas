@@ -6,7 +6,7 @@ Open `index.html` in a browser, or host the folder on GitHub Pages / Vercel / Ne
 ## Settings (`config.js`)
 - `deadline`: registration close, `2026-12-16T23:59:59+05:00` (Andijan time). The countdown and form lock follow this.
 - `eventTime`: leave `""` until the start time is confirmed. The time row stays hidden.
-- `formAction` + `entries`: the Google Form hookup (below). While `formAction` is empty the page is in DEMO mode and sends nothing.
+- `formAction` + `entries`: the Google Form hookup (connected 2026-12-12 to the "DocTutorials Christmas Lucky Draw - Andijan" form; entry ids are in the file). Empty `formAction` = DEMO mode.
 
 ## Connect the Google Form
 1. Create a Google Form with 4 questions: Name (short answer), Email (short answer), Phone (short answer), Year of study (short answer or dropdown).
