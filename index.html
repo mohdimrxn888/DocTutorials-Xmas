@@ -121,6 +121,20 @@ h1.title span{display:block;color:var(--gold);font-size:.5em;letter-spacing:.02e
 .checkmark{width:78px;height:78px;margin:0 auto;border-radius:50%;background:#e6f8ef;display:grid;place-items:center}
 .checkmark svg{width:42px;height:42px;color:#1faa6a}
 
+/* otp */
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.hint svg{width:13px;height:13px;vertical-align:-2px;color:#1faa6a;margin-right:4px}
+.otpbox{width:100%;height:68px;text-align:center;font:800 34px Pop,sans-serif;letter-spacing:.5em;padding-left:.5em;border:2px solid var(--line);border-radius:18px;background:var(--tint);color:var(--navy);outline:none;margin:18px 0 8px;-webkit-appearance:none;appearance:none}
+.otpbox:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(2,126,255,.15)}
+.otpbox.bad{border-color:var(--red);background:#fff6f7}
+.otp-links{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+.link{background:none;border:0;font:600 13px Pop,sans-serif;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px}
+.link[disabled]{color:#9aa9c4;text-decoration:none;cursor:default}
+.wa-ic{width:78px;height:78px;margin:0 auto;border-radius:50%;background:#dcf8e6;display:grid;place-items:center}
+.wa-ic svg{width:42px;height:42px;color:#1faa6a}
+#otpView .formmsg{text-align:left;margin:10px 0 0}
+#otpView .big{font-size:25px}
+
 /* ================= SECTIONS ================= */
 section{padding:88px 0}
 .head{max-width:680px;margin-bottom:44px}
@@ -176,6 +190,11 @@ section{padding:88px 0}
 .also p{font-weight:600;font-size:15px}
 .also p b{color:var(--gold)}
 
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 20px}
+.fact small{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.fact b{display:block;font-size:18px;font-weight:700;color:#fff;margin-top:6px;line-height:1.3}
+.fact span{display:block;font-size:13.5px;color:#bcd2f7;margin-top:2px}
 .info{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
 .venue{background:#fff;color:var(--ink);border-radius:30px;padding:26px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .date{flex:none;width:128px;height:138px;border-radius:26px;background:linear-gradient(160deg,#f0485d,#c91f38);color:#fff;text-align:center;box-shadow:0 8px 0 #9d1428;display:flex;flex-direction:column;justify-content:center}
@@ -219,6 +238,19 @@ section{padding:88px 0}
 .store b{display:block;font-size:17px;font-weight:700;line-height:1.15}
 .src{margin-top:16px;font-size:12px;color:#8a98b5}
 
+/* contacts */
+.contacts{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:760px;margin-inline:auto}
+.person{background:#fff;border:2px solid var(--tint2);border-radius:26px;padding:22px 22px 20px;display:flex;gap:16px;align-items:center}
+.person .av{flex:none;width:60px;height:60px;border-radius:20px;background:linear-gradient(160deg,#1a8dff,#0568f0);color:#fff;font-weight:800;font-size:26px;display:grid;place-items:center;box-shadow:0 5px 0 #0646ad}
+.person h3{font-size:20px;font-weight:800}
+.person p{font-size:13.5px;color:var(--mute);line-height:1.35}
+.person .wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:12px;box-shadow:0 4px 0 #168f45}
+.person .wa:active{transform:translateY(2px);box-shadow:0 2px 0 #168f45}
+.person .wa svg{width:16px;height:16px}
+.person .num{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-top:6px}
+.okcontact{margin-top:14px;font-size:12.5px;color:var(--mute)}
+.okcontact a{color:var(--blue);font-weight:600}
+
 /* rules + footer */
 .rules{max-width:820px;margin-inline:auto}
 .rules ul{margin-top:26px;display:grid;gap:12px}
@@ -244,6 +276,8 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
 
 /* ================= RESPONSIVE ================= */
 @media(max-width:960px){
+  .facts{grid-template-columns:1fr 1fr}
+  .contacts{grid-template-columns:1fr}
   .hero-grid{grid-template-columns:1fr;gap:34px;padding-bottom:56px}
   .app-grid,.info{grid-template-columns:1fr}
   .prize-grid,.mentors{grid-template-columns:1fr}
@@ -253,6 +287,7 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
 }
 @media(max-width:560px){
   .wrap{width:min(1120px,100% - 32px)}
+  .facts{grid-template-columns:1fr}
   .bauble:nth-of-type(1){left:calc(50% - 44px)!important;--l:14px!important;--s:30px!important}
   .bauble:nth-of-type(2){left:calc(50% - 6px)!important;--l:30px!important;--s:24px!important}
   .bauble:nth-of-type(3){left:calc(50% + 28px)!important;--l:10px!important;--s:22px!important}
@@ -333,8 +368,9 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
               <div class="err">Enter a valid email address.</div>
             </div>
             <div class="f" data-f="phone">
-              <label for="phone">Contact number</label>
+              <label for="phone" id="lbPhone">Contact number</label>
               <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="22">
+              <div class="hint" id="phoneHint" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.400c-.1.100-.3.300-.1.600.2.300.7 1.200 1.500 1.900 1 .9 1.900 1.200 2.100 1.300.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.300.1.800-.1 1.400z"/></svg>We'll send a 6-digit code on WhatsApp to confirm your entry.</div>
               <div class="err">Enter a valid number with country code.</div>
             </div>
             <div class="f" data-f="year">
@@ -360,6 +396,16 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
           <p class="fine">Free to enter. Duplicate entries are removed before the draw.</p>
         </div>
 
+        <div class="state" id="otpView">
+          <div class="wa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.400c-.1.100-.3.300-.1.600.2.300.7 1.200 1.500 1.900 1 .9 1.900 1.200 2.100 1.300.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.300.1.800-.1 1.400z"/></svg></div>
+          <div class="big">Confirm on WhatsApp</div>
+          <p>We sent a 6-digit code to <b id="otpTo"></b>. Enter it below to confirm your entry.</p>
+          <input class="otpbox" id="otpCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="6-digit code">
+          <div class="formmsg" id="otpmsg" role="alert"></div>
+          <button class="btn" type="button" id="verifyBtn" style="margin-top:14px"><span id="verifyTxt">Verify &amp; confirm entry</span></button>
+          <div class="otp-links"><button class="link" type="button" id="resendBtn" disabled>Resend code</button><button class="link" type="button" id="editNum">Wrong number?</button></div>
+        </div>
+
         <div class="state" id="okView">
           <div class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <div class="big" id="okName">You're in!</div>
@@ -371,6 +417,7 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
           </div>
           <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Tell your batchmates on WhatsApp</a>
           <p class="fine">Each person can enter once. Your friends need their own email and number.</p>
+          <p class="okcontact" id="okContact"></p>
         </div>
 
         <div class="state" id="closedView">
@@ -437,6 +484,15 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
       <span class="eyebrow">The event</span>
       <h2>A Christmas evening with DocTutorials</h2>
       <p>DocTutorials Uzbekistan is celebrating Christmas with MBBS students in Andijan: one evening away from the books, with your friends and the festive spirit.</p>
+    </div>
+
+    <div class="facts" id="facts">
+      <div class="fact"><small>When</small><b>Thursday, 17 December</b><span>Live lucky draw on the day</span></div>
+      <div class="fact"><small>Where</small><b id="fWhere">Talabalar Uyi</b><span id="fWhere2">Chorguzar Street 6, Andijan</span></div>
+      <div class="fact"><small>Time</small><b id="fTime">To be announced</b><span id="fTime2">We'll share it on WhatsApp and Instagram</span></div>
+      <div class="fact"><small>Who's coming</small><b>Dr. Yashaank Kumar &amp; Dr. Niharika Singh</b><span>with the DocTutorials team</span></div>
+      <div class="fact"><small>For</small><b>MBBS students in Andijan</b><span>Bring your roommates and batchmates</span></div>
+      <div class="fact"><small>The draw</small><b>Cash prize + App subscription</b><span>Winner announced live, on the spot</span></div>
     </div>
 
     <div class="mentors">
@@ -516,6 +572,18 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
   </div>
 </section>
 
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow">Need help?</span>
+      <h2>Points of contact</h2>
+      <p>Questions about the event, the draw or your entry? Reach out to us directly.</p>
+    </div>
+    <div class="contacts" id="contacts"></div>
+  </div>
+</section>
+
 <!-- ================= RULES ================= -->
 <section class="alt" id="rules">
   <div class="wrap rules">
@@ -563,7 +631,24 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
   /* ---------- venue / links from config ---------- */
   $('vName').textContent = C.venueName;
   $('vAddr').textContent = C.venueAddress;
-  if (C.eventTime){ $('vTimeRow').hidden = false; $('vTime').textContent = C.eventDateLabel + ' · ' + C.eventTime; }
+  if (C.eventTime){ $('vTimeRow').hidden = false; $('vTime').textContent = C.eventDateLabel + ' · ' + C.eventTime;
+    $('fTime').textContent = C.eventTime; $('fTime2').textContent = C.eventDateLabel; }
+  $('fWhere').textContent = C.venueName; $('fWhere2').textContent = C.venueAddress;
+
+  /* contacts (names from config; WhatsApp button only when a number is set) */
+  var WAIC = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.3.1.8-.1 1.4z"/></svg>';
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var people = (C.contacts||[]), cHtml = '', okHtml = [];
+  people.forEach(function(p){
+    var d = String(p.whatsapp||'').replace(/\D/g,'');
+    var msgTxt = encodeURIComponent('Hi ' + p.name + ', I have a question about the DocTutorials Christmas Lucky Draw in Andijan.');
+    cHtml += '<div class="person"><div class="av">' + esc(p.name.charAt(0)) + '</div><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.role||'') + '</p>' +
+      (d ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + d + '?text=' + msgTxt + '">' + WAIC + 'WhatsApp ' + esc(p.name) + '</a><span class="num">+' + d + '</span>' : '') + '</div></div>';
+    if (d) okHtml.push('<a href="https://wa.me/' + d + '" target="_blank" rel="noopener">' + esc(p.name) + '</a>');
+  });
+  if (!people.length) document.getElementById('contact').style.display = 'none';
+  else $('contacts').innerHTML = cHtml;
+  if (okHtml.length) $('okContact').innerHTML = 'Questions? WhatsApp ' + okHtml.join(' or ') + '.';
   $('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.mapsQuery);
   $('igLink').href = 'https://www.instagram.com/' + C.instagram + '/';
 
@@ -586,7 +671,7 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
     $('stk').textContent = d+'d '+pad(h)+'h '+pad(m)+'m '+pad(sec)+'s';
   }
   function show(id){
-    ['formView','okView','closedView'].forEach(function(v){
+    ['formView','otpView','okView','closedView'].forEach(function(v){
       $(v).classList.toggle('show', v===id);
       if(v==='formView') $(v).style.display = (v===id)?'block':'none';
     });
@@ -679,6 +764,11 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
       msg('Could not send your entry. Check your internet and try again.');
     };
 
+    if (C.otpApi){                 // WhatsApp OTP flow
+      btn.disabled = false;
+      sendOtp(v, false);
+      return;
+    }
     if (!C.formAction){            // DEMO mode: Google Form not connected yet
       console.info('[DEMO] entry not sent (set formAction in config.js):', {name:v.name,email:v.email,phone:v.phone.canon,year:v.year});
       setTimeout(done, 700); return;
@@ -691,6 +781,89 @@ footer .about{max-width:520px;margin:0 auto 12px;font-size:13px;opacity:.85}
     fetch(C.formAction, {method:'POST', mode:'no-cors', body:body}).then(done, fail);
   });
 
+  /* ---------- WhatsApp OTP ---------- */
+  var ERR = {
+    closed:'Registration is closed.',
+    duplicate_email:'This email is already registered. Each email can enter only once.',
+    duplicate_phone:'This number is already registered. Each number can enter only once.',
+    too_soon:'Please wait a few seconds before asking for another code.',
+    rate_limited:'Too many codes were requested for this number. Please try again in an hour, or contact us.',
+    send_failed:"We couldn't send the WhatsApp message. Check that this number is on WhatsApp and try again.",
+    bad_input:'Please check your details and try again.',
+    otp_expired:'This code has expired. Please request a new one.',
+    too_many_attempts:'Too many wrong attempts. Please request a new code.',
+    server_error:'Something went wrong on our side. Please try again.'
+  };
+  var pending = null, sid = null, resendTimer = null;
+  function api(payload){
+    var ctl = new AbortController(), to = setTimeout(function(){ ctl.abort(); }, 25000);
+    return fetch(C.otpApi, {method:'POST', body:JSON.stringify(payload), signal:ctl.signal})
+      .then(function(r){ clearTimeout(to); return r.json(); });
+  }
+  function otpMsg(t, info){ var m=$('otpmsg'); if(!t){ m.classList.remove('show'); return; } m.textContent=t; m.classList.toggle('info',!!info); m.classList.add('show'); }
+  function resendCountdown(sec){
+    clearInterval(resendTimer); var b=$('resendBtn'); b.disabled = true;
+    var left = sec; function upd(){ if(left<=0){ clearInterval(resendTimer); b.disabled=false; b.textContent='Resend code'; } else { b.textContent='Resend code in '+left+'s'; left--; } }
+    upd(); resendTimer = setInterval(upd, 1000);
+  }
+  function sendOtp(v, isResend){
+    var btn = $('submitBtn'), rb = $('resendBtn');
+    if (isResend){ rb.disabled = true; rb.textContent = 'Sending...'; otpMsg(''); } else { btn.disabled = true; $('btnTxt').textContent = 'Sending code...'; }
+    api({action:'send_otp', name:v.name, email:v.email, phone:v.phone.canon, year:v.year, website:$('website').value})
+      .then(function(r){
+        btn.disabled = false; $('btnTxt').textContent = 'Send OTP on WhatsApp';
+        if (!r.ok){ throw r; }
+        pending = v; sid = r.sid;
+        $('otpTo').textContent = v.phone.canon; $('otpCode').value = ''; $('otpCode').classList.remove('bad');
+        show('otpView'); otpMsg(isResend ? 'A new code was sent.' : '', true);
+        resendCountdown(r.resendIn || 30); setTimeout(function(){ $('otpCode').focus(); }, 50);
+      })
+      .catch(function(r){
+        btn.disabled = false; $('btnTxt').textContent = 'Send OTP on WhatsApp';
+        var code = (r && r.error) || 'server_error';
+        if (code === 'closed'){ showClosed(); return; }
+        var text = ERR[code] || ERR.server_error;
+        if (!r || !r.error) text = 'Could not reach the server. Check your internet and try again.';
+        if (isResend){ show('otpView'); otpMsg(text); resendCountdown(code==='too_soon' ? (r.wait||30) : 5); }
+        else msg(text);
+      });
+  }
+  function verify(){
+    var code = $('otpCode').value.replace(/\D/g,'');
+    if (code.length !== 6){ $('otpCode').classList.add('bad'); otpMsg('Enter the 6-digit code from WhatsApp.'); return; }
+    var vb = $('verifyBtn'); vb.disabled = true; $('verifyTxt').textContent = 'Checking...'; otpMsg('');
+    api({action:'verify_otp', sid:sid, code:code}).then(function(r){
+      vb.disabled = false; $('verifyTxt').textContent = 'Verify & confirm entry';
+      if (r.ok){
+        try { localStorage.setItem(SAVED, JSON.stringify({name:pending.name, t:Date.now()})); } catch(e){}
+        prev = {name:pending.name}; success(pending.name); return;
+      }
+      if (r.error === 'closed'){ showClosed(); return; }
+      $('otpCode').classList.add('bad');
+      if (r.error === 'otp_wrong') otpMsg('That code is not right. ' + r.left + (r.left===1?' attempt':' attempts') + ' left.');
+      else {
+        otpMsg(ERR[r.error] || ERR.server_error);
+        if (r.error === 'otp_expired' || r.error === 'too_many_attempts'){ clearInterval(resendTimer); $('resendBtn').disabled=false; $('resendBtn').textContent='Resend code'; }
+      }
+    }).catch(function(){
+      vb.disabled = false; $('verifyTxt').textContent = 'Verify & confirm entry';
+      otpMsg('Could not reach the server. Check your internet and try again.');
+    });
+  }
+  if (C.otpApi){
+    $('btnTxt').textContent = 'Send OTP on WhatsApp';
+    $('phoneHint').hidden = false; $('lbPhone').textContent = 'WhatsApp number';
+    $('verifyBtn').addEventListener('click', verify);
+    $('otpCode').addEventListener('input', function(){
+      this.value = this.value.replace(/\D/g,'').slice(0,6); this.classList.remove('bad'); otpMsg('');
+      if (this.value.length === 6) verify();
+    });
+    $('otpCode').addEventListener('keydown', function(e){ if (e.key==='Enter'){ e.preventDefault(); verify(); } });
+    $('resendBtn').addEventListener('click', function(){ if (pending) sendOtp(pending, true); });
+    $('editNum').addEventListener('click', function(){ clearInterval(resendTimer); show('formView'); $('phone').focus(); });
+  }
+
+  if (preview === 'otp'){ show('otpView'); $('otpTo').textContent='+998 90 123 45 67'; }
   if (preview === 'success') { success('Aarav Sharma', true); }
 
   /* ---------- snow ---------- */

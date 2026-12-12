@@ -16,6 +16,19 @@ window.XMAS_CONFIG = {
 
   instagram: "doctutorials_uzbek",
 
+  // Points of contact. The WhatsApp button only appears when a number is filled in
+  // (international format, digits only, e.g. "998901234567").
+  contacts: [
+    { name: "Imran", role: "Country Lead, DocTutorials Uzbekistan", whatsapp: "" },
+    { name: "Arsh",  role: "DocTutorials Uzbekistan team",          whatsapp: "" }
+  ],
+
+  // ---- WhatsApp OTP backend (Google Apps Script web app, see backend/ + README) ----
+  // Paste the web app URL here (https://script.google.com/macros/s/.../exec).
+  // When set, entries go through "send OTP on WhatsApp -> verify -> save" and the
+  // Google Form below is no longer used. Leave "" to keep the plain Google Form flow.
+  otpApi: "",
+
   // ---- Google Form backend ------------------------------------------
   // 1. Create the Google Form with 4 SHORT-ANSWER / DROPDOWN questions:
   //    Name, Email, Phone, Year of study.
