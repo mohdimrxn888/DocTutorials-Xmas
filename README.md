@@ -1,5 +1,7 @@
 # DocTutorials Uzbekistan: Christmas Lucky Draw (landing page)
 
+> **Handing this over? Start with [HANDOVER.md](HANDOVER.md)** (what it is, how to host it, what is left to do) and [backend/API_CONTRACT.md](backend/API_CONTRACT.md) (the registration API the page expects).
+
 Static page (no build step): `index.html` + `config.js` + `assets/`.
 Open `index.html` in a browser, or host the folder on GitHub Pages / Vercel / Netlify.
 

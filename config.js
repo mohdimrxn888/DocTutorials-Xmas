@@ -1,6 +1,7 @@
 /* ------------------------------------------------------------------
    DocTutorials Uzbekistan - Christmas Lucky Draw : settings
-   Edit only this file when you connect the Google Form.
+   The only file you need to edit for normal changes.
+   See HANDOVER.md for what each setting does.
    ------------------------------------------------------------------ */
 window.XMAS_CONFIG = {
 
